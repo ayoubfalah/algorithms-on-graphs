@@ -22,3 +22,18 @@ class GraphUtils:
                 adj[v].append(u)
 
         return adj
+
+    @staticmethod
+    def edge_set(raw):
+        """
+        Build the set of directed edges of a graph.
+
+        :param raw: edges u v
+        :return: a set of tuples u v
+        """
+        data = list(map(int, raw.split()))
+        edges = set()
+        for i in range(0, len(data), 2):
+            edges.add((data[i], data[i+1]))
+
+        return edges
