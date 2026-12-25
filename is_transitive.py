@@ -34,6 +34,28 @@ def is_transitive(adj):
                     return False
     return True
 
+
+def is_transitive_faster(adj):
+    """
+    Verify whether a directed graph is transitive.
+
+    Runs in O(n * m), where n is the number of vertices and m the
+    number of edges.
+
+    :param adj: a list where adj[u] contains the out-neighbors of u
+    :return: True if the graph is transitive, False otherwise
+    """
+    n = len(adj)
+    characteristic_vector = [-1] * n
+    for a in range(n):
+        for d in adj[a]:
+            characteristic_vector[d] = a
+        for b in adj[a]:
+            for d in adj[b]:
+                if characteristic_vector[d] != a:
+                    return False
+    return True
+
 if __name__ == "__main__":
     edges_set = GraphUtils.edge_set(sys.stdin.read())
     print(is_transitive_naive(edges_set))
