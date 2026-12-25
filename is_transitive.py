@@ -34,6 +34,6 @@ def is_transitive(adj):
                     return False
     return True
 
-if "__main__" == __name__:
+if __name__ == "__main__":
     edges_set = GraphUtils.edge_set(sys.stdin.read())
     print(is_transitive_naive(edges_set))
